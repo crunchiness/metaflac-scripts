@@ -54,8 +54,8 @@ do
     T_ARTIST=`remove_special_chars "${ARTIST}"`
     T_TITLE=`remove_special_chars "${TITLE}"`
     if [[ -z "${DISCNUMBER}" ]]; then
-        mv "${x}" "${x%/*}/$(printf "%02d\n" ${TRACKNUMBER}). ${T_ARTIST} - ${T_TITLE}.flac"
+        mv "${x}" "${x%/*}/$(printf "%02d\n" "$((10#0${TRACKNUMBER%%/*}))"). ${T_ARTIST} - ${T_TITLE}.flac"
     else
-        mv "${x}" "${x%/*}/${DISCNUMBER} - $(printf "%02d\n" ${TRACKNUMBER}). ${T_ARTIST} - ${T_TITLE}.flac"
+        mv "${x}" "${x%/*}/${DISCNUMBER} - $(printf "%02d\n" "$((10#0${TRACKNUMBER%%/*}))"). ${T_ARTIST} - ${T_TITLE}.flac"
     fi
 done
